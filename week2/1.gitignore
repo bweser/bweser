@@ -1,0 +1,17 @@
+build/
+devel/
+install/
+logs/
+*.log
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+*.bak
+.catkin_workspace
