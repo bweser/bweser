@@ -27,4 +27,81 @@
 
 ## 4. 交付产出
 *   本地 `main.cpp` 测试代码一份。
-*   GitHub 仓库代码及文档更新（包括本日志及《Week1 实验报告》）。
+*   GitHub 仓库代码及文档更新（包括本日志及《Week1 实验报告》）.
+*   
+
+
+# 自动驾驶实习 Week 2：工作记录
+## 1. 基本信息
+- **实习方向**：自动驾驶
+- **本周主题**：Linux基础 + Python开发环境 + ROS1 Noetic入门与小乌龟仿真
+- **记录时间**：2026年12月X日
+
+## 2. 本周任务概述
+自动驾驶机器人开发大量基于ROS机器人操作系统，本周在已搭建完成的Ubuntu20.04虚拟机环境之上，练习Linux常用终端命令，完成Python3开发环境验证；完成ROS1 Noetic完整安装与环境配置；掌握catkin编译工作流，实现ROS发布、订阅通信模型；运行turtlesim小乌龟仿真，分别通过键盘、终端话题、Python节点控制小乌龟运动；初步接触launch文件、命名空间、话题重映射相关概念，完成全部必做实训任务。将全部代码、截图、实验文档提交至GitHub远程仓库。
+
+## 3. 具体工作记录
+### 3.1 Linux 基础命令实操练习
+- **实施过程**：在Ubuntu终端练习文件管理、权限、进程、软件包相关常用指令。
+- **实操内容**：使用`ls`/`mkdir`/`mv`/`rm`完成文件与文件夹创建、移动、删除；练习`grep -rn`检索文件内容，理解`-r`递归检索、`-n`显示行号参数含义；使用`apt`完成软件安装，通过`dpkg -l | grep`校验软件安装状态；使用`ps`查看系统进程，利用`kill`指令终止指定进程；学习环境变量相关指令`echo $PATH`、`export`、`source`，理解`/home`、`/usr`、`/opt`、`/etc`系统目录作用。
+- **结果留存**：对各项命令操作过程进行截图，用于后续实验报告归档。
+
+### 3.2 Python3 开发环境检查与基础编程
+- **实施过程**：虚拟机Ubuntu20.04自带Python3环境，使用`python3 --version`校验环境正常。新建`Week2/task2`目录存放练习脚本。
+- **代码编写**：
+    1. 编写`hello.py`，使用`print()`输出问候语句，终端执行`python3 hello.py`验证输出。
+    2. 编写`sum.py`，通过`input()`读取两次键盘输入，`int()`完成类型转换，实现两个整数相加计算。两组测试输入分别为`2 3`、`-2 5`，核对输出结果。
+- **结果留存**：保存两份源码，记录两组输入输出结果，保存终端运行截图。仅使用Python内置函数，未引入第三方库。
+
+### 3.3 ROS1 Noetic 安装与环境验证
+- **实施过程**：按照教程完成ROS Noetic完整安装，执行`rosdep`初始化更新，配置ROS环境变量到`~/.bashrc`，每次打开终端可自动加载ROS环境。
+- **常用命令学习**：学习`roscore`、`rosrun`、`roslaunch`、`rostopic`、`rosnode`基础使用。
+- **验证测试**：终端启动`roscore`，新开终端执行`rosnode list`查看系统节点列表；打印ROS相关环境变量确认配置生效，保存操作截图。
+
+### 3.4 Catkin工作空间、功能包与话题通信（Publisher/Subscriber）
+- **工作空间创建**：创建`catkin_ws`工作空间，建立src目录，执行`catkin_make`编译，学习`source devel/setup.bash`刷新工作空间环境变量，理解工作空间overlay叠加机制。
+- **功能包创建**：在src下创建`beginner_tutorials`功能包，熟悉功能包目录结构`src`、`include`、`scripts`。
+- **HelloROS测试节点**：在scripts目录编写`hello_ros.py`，添加python3 shebang头部，执行`chmod +x`赋予脚本可执行权限，使用`rosrun`运行节点，测试日志输出。
+- **发布者与订阅者通信实现**：
+    1. 编写`talker.py`发布节点，向`chatter`话题循环发布字符串消息；编写`listener.py`订阅节点，接收话题消息并打印日志。理解`rospy.init_node`、`rospy.Publisher`、`queue_size`、回调函数、`rospy.spin()`、`rospy.is_shutdown()`、`rospy.loginfo`等核心API。
+    2. 修改`CMakeLists.txt`添加`catkin_install_python`配置项。
+    3. 开启三个终端分别运行`roscore`、talker、listener，验证话题通信。使用`rqt_graph`查看节点与话题连接关系。
+    4. 拓展实验：去掉listener的`anonymous=True`参数，启动第二个listener节点，观察第一个listener节点的运行现象。
+- **结果留存**：保存talker、listener源码、CMakeLists修改片段截图、运行终端截图、rqt_graph图，记录拓展实验现象。
+
+### 3.5 Turtlesim小乌龟仿真实验
+#### 3.5.1 键盘控制小乌龟
+- **实施过程**：启动roscore，运行`turtlesim_node`仿真节点，再运行`turtle_teleop_key`键盘遥控节点；保持遥控终端焦点，方向键控制小乌龟移动；完成后`Ctrl+C`退出遥控节点，保留仿真窗口。
+- **结果留存**：保存仿真窗口和终端操作截图。
+
+#### 3.5.2 终端rostopic指令控制小乌龟
+- **实施过程**：使用`rostopic list`查看系统话题，定位速度话题`/turtle1/cmd_vel`与位姿话题`/turtle1/pose`；通过`rostopic info`确认`/turtle1/cmd_vel`消息类型为`geometry_msgs/Twist`。
+- **实操**：使用`rostopic pub -r 2`循环发布速度消息，控制小乌龟直线前进，观察仿真运动轨迹。
+- **结果留存**：保存终端命令截图与小乌龟运动轨迹截图，记录话题名称与消息类型。
+
+#### 3.5.3 Python节点编程控制小乌龟画圆
+- **实施过程**：在`beginner_tutorials`的scripts目录新建`draw_circle.py`Python节点；导入rospy与Twist消息，实例化发布者向`/turtle1/cmd_vel`循环发送速度指令，设置线速度、角速度均为非零常数，使小乌龟做圆周运动。停止之前rostopic pub指令，运行该节点，观察小乌龟画出圆形轨迹。
+- **结果留存**：保存draw_circle.py源码以及圆形轨迹截图。
+
+### 3.6 Launch文件、命名空间概念学习（选做拓展了解）
+- **实施过程**：学习launch文件基础语法，理解launch文件可以一次性批量启动多个ROS节点；理解命名空间namespace、话题remap重映射作用。了解选做任务：单launch文件启动两个不同命名空间的turtlesim实例，分别独立控制两只乌龟；使用`rqt_graph`查看节点话题拓扑，`rqt_plot`绘制速度曲线。本周未强制完成选做，掌握概念，了解实现思路。
+
+### 3.7 版本管理与文档整理
+- **实施过程**：新建Week2文件夹，按任务分类存放全部Python源码、操作截图；撰写Markdown格式实验报告，记录每一项任务现象、关键命令、代码、观察结果。
+- **仓库提交**：使用`git add`、`git commit`将Week2全部本地文件提交，`git push`推送到GitHub远程本组仓库。
+
+## 4. 交付产出
+1. Linux命令操作系列截图；
+2. Python练习代码：`hello.py`、`sum.py`，对应运行截图，输入输出记录；
+3. ROS Noetic验证截图：roscore、rosnode list、环境变量截图；
+4. catkin工作空间、beginner_tutorials功能包相关文件：`hello_ros.py`、`talker.py`、`listener.py`、`draw_circle.py`源码；CMakeLists.txt修改片段；话题通信运行截图、rqt_graph截图；
+5. Turtlesim小乌龟全套仿真截图：键盘控制、rostopic pub终端控制、Python画圆轨迹截图；
+6. Week2 Markdown实验报告文档；
+7. GitHub远程仓库更新，完整提交Week2全部代码与文档资源。
+
+## 5. 本周收获与遇到问题
+1. 熟悉Ubuntu终端操作，掌握Linux文件、进程、软件包管理常用指令，理解环境变量`source`机制。
+2. 掌握ROS1基础概念：节点、话题、发布者订阅者通信模型，理解`queue_size`、节点命名、回调函数运行逻辑。
+3. 学会catkin工作空间创建编译流程，Python类型ROS节点编写规范，scripts脚本添加可执行权限与shebang头的必要性。
+4. 理解turtlesim仿真，掌握Twist速度消息格式，能够编写Python节点发布速度话题控制仿真机器人运动。
+5. **踩坑记录**：忘记source工作空间导致rosrun找不到功能包，每次`catkin_make`之后必须执行source刷新环境；Python脚本忘记`chmod +x`添加执行权限，节点无法运行。

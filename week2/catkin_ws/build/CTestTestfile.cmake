@@ -1,6 +1,6 @@
 # CMake generated Testfile for 
-# Source directory: /home/niko/catkin_ws/src
-# Build directory: /home/niko/catkin_ws/build
+# Source directory: /home/niko/cpp_test/week2/catkin_ws/src
+# Build directory: /home/niko/cpp_test/week2/catkin_ws/build
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.
